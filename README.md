@@ -10,7 +10,7 @@
 
 | Finding | What to do |
 |---|---|
-| The **top 10% of customers drive ~40% of orders** | Build a VIP programme around this tier before chasing new users |
+| RFM scoring separates a small, **high-frequency loyal tier** from occasional shoppers | Build a VIP programme around this tier before chasing new users |
 | Order gaps of **30+ days** mark customers who are drifting away | Treat 30 days as the churn trigger and start **win-back offers at day 21** |
 | Demand peaks on **Sunday, 10 AM–12 PM** | Schedule promotions and flash sales in that window |
 | Fresh produce is bought together: **Bag of Organic Bananas → Organic Strawberries** appears 1.7× more often than chance (lift 1.69) | Bundle and cross-sell produce pairs on the cart page |
