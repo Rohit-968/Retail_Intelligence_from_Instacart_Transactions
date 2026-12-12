@@ -11,7 +11,7 @@
 | Finding | What to do |
 |---|---|
 | RFM scoring separates a small, **high-frequency loyal tier** from occasional shoppers | Build a VIP programme around this tier before chasing new users |
-| Order gaps of **30+ days** mark customers who are drifting away | Treat 30 days as the churn trigger and start **win-back offers at day 21** |
+| The data records gaps between orders only up to **30 days** (longer gaps are capped at 30), so a 30-day gap is the clearest drift signal available | Proposed rule: treat 30 days as the churn trigger and start **win-back offers at day 21** (a playbook threshold, not yet back-tested) |
 | Demand peaks on **Sunday, 10 AM–12 PM** | Schedule promotions and flash sales in that window |
 | Fresh produce is bought together: **Bag of Organic Bananas → Organic Strawberries** appears 1.7× more often than chance (lift 1.69) | Bundle and cross-sell produce pairs on the cart page |
 
@@ -19,7 +19,7 @@
 
 1. **Clean and join** orders, products, aisles and departments, and check missing values.
 2. **Explore demand:** orders by day of week and hour, top departments, overall reorder ratio.
-3. **Segment customers with RFM:** recency (average days between orders), frequency (order count) and basket size, scored 1–5 each and combined into an RFM score.
+3. **Segment customers with RFM:** recency (average days between orders) and frequency (order count), scored 1–5 each and combined into an RFM score. Monetary is set to the overall average basket size in this version, so the tiers are driven by recency and frequency.
 4. **Find product affinities:** Apriori association rules (support, confidence, lift) on a 20,000-order sample.
 5. **Export for BI:** customer RFM segments and product reorder probabilities written to CSV for the dashboard.
 
@@ -37,7 +37,8 @@
 ## Next steps
 
 - Turn RFM scores into named segments (Champions, At Risk, Hibernating) with a size and value for each
-- Back-test the 21-day win-back trigger against actual return rates
+- Back-test the 30-day churn and 21-day win-back thresholds against actual return rates
+- Use each customer's own basket size for the Monetary score
 - Publish the dashboard so it can be explored without running the notebook
 
 **Stack:** Python · pandas · NumPy · mlxtend (Apriori) · matplotlib / seaborn · Power BI export
